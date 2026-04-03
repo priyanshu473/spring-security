@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>User Page</title>
+</head>
+
+<body>
+
+<h2>👤 Welcome User!</h2>
+
+<p>
+  Hello <span th:text="${#authentication.name}"></span>,
+  you are logged in as a USER.
+</p>
+
+<hr>
+
+<!-- Back to Home -->
+<a th:href="@{/}">⬅ Back to Home</a>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+</head>
+
+<body>
+
+<h1>Priyanshu <span>Company</span></h1>
+
+<p>
+    Welcome to <strong>Priyanshu Company</strong> — we are thrilled to have you here!
+</p>
+
+<hr>
+
+<p>
+    User: <span sec:authentication="name"></span><br>
+    Role: <span sec:authentication="authorities"></span>
+</p>
+
+<hr>
+
+<!-- Correct URLs -->
+<div sec:authorize="hasRole('CRICKETER')">
+    <a th:href="@{/cricketer}">Cricketer</a><br>
+</div>
+
+<!-- USER ROLE -->
+<div sec:authorize="hasRole('USER')">
+    <a th:href="@{/user}">User</a><br>
+</div>
+
+<!-- ADMIN ROLE -->
+<div sec:authorize="hasRole('ADMIN')">
+    <a th:href="@{/admin}">Admin</a><br>
+</div>
+
+<hr>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Logout</button>
+</form>
+
+</body>
+</html>
